@@ -1,0 +1,80 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Product>
+@{
+    ViewData["Title"] = "Kho Vòng Tay";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="flex justify-between items-end mb-10">
+    <div>
+        <h2 class="font-newsreader text-4xl text-on-background mb-2">Kho Lưu Trữ Sản Phẩm</h2>
+        <p class="text-secondary font-medium tracking-wide text-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm" data-icon="inventory_2">inventory_2</span>
+            Quản lý các mẫu vòng tay đang được trưng bày
+        </p>
+    </div>
+    <a asp-action="Create" class="px-6 py-2.5 bg-primary text-white rounded-lg font-semibold tracking-widest uppercase flex items-center gap-2 hover:bg-primary-container transition-all shadow-md shadow-primary/20 text-xs">
+        <span class="material-symbols-outlined text-lg" data-icon="add_box">add_box</span> Thêm Thiết Kế Mới
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="bg-[#d1e7dd] text-[#0f5132] p-4 rounded-lg mb-8 text-sm border border-[#badbcc] flex items-center gap-2">
+        <span class="material-symbols-outlined text-base">check_circle</span> @TempData["Success"]
+    </div>
+}
+
+<div class="bg-surface-container-low rounded-lg overflow-hidden shadow-sm">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="text-tertiary text-[10px] uppercase tracking-widest font-bold border-b border-outline-variant/20">
+                    <th class="px-6 py-5">ID</th>
+                    <th class="px-6 py-5">Chế Tác</th>
+                    <th class="px-6 py-5">Định Giá</th>
+                    <th class="px-6 py-5">Tình Trạng</th>
+                    <th class="px-6 py-5 text-right">Tùy Chọn</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant/10">
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-surface-container-high transition-colors group">
+                        <td class="px-6 py-4 text-sm font-medium text-tertiary">#VT-@item.ProductId.ToString("D4")</td>
+                        <td class="px-6 py-4 flex items-center gap-4">
+                            <div class="w-12 h-12 bg-surface-container rounded overflow-hidden flex-shrink-0 border border-outline-variant/30">
+                                <img src="@item.ImageUrl" alt="@item.ProductName" class="w-full h-full object-cover" onerror="this.src='/images/no-image.png'" />
+                            </div>
+                            <span class="text-sm font-bold text-on-background group-hover:text-primary transition-colors">@item.ProductName</span>
+                        </td>
+                        <td class="px-6 py-4 text-sm font-bold text-secondary">@string.Format("{0:N0} ₫", item.Price)</td>
+                        <td class="px-6 py-4">
+                            @if (item.StockQuantity > 0)
+                            {
+                                <span class="px-2.5 py-1 bg-surface-container text-on-surface-variant text-[10px] font-bold rounded-full uppercase tracking-wider border border-outline-variant/20">
+                                    Kho: @item.StockQuantity
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="px-2.5 py-1 bg-error-container text-error text-[10px] font-bold rounded-full uppercase tracking-wider">
+                                    Hết hàng
+                                </span>
+                            }
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <div class="flex items-center justify-end gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+                                <a asp-action="Edit" asp-route-id="@item.ProductId" class="p-2 text-secondary hover:text-primary transition-colors rounded-full hover:bg-primary/5" title="Chỉnh sửa">
+                                    <span class="material-symbols-outlined text-lg">edit_square</span>
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.ProductId" onclick="return confirm('Chắc chắn muốn xóa tác phẩm này?');" class="p-2 text-error hover:text-red-900 transition-colors rounded-full hover:bg-error-container/50" title="Xóa">
+                                    <span class="material-symbols-outlined text-lg">delete</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

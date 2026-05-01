@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Đặt Hàng Thành Công";
+}
+
+<main class="pt-40 pb-32 max-w-screen-md mx-auto px-6 text-center">
+    <div class="w-24 h-24 bg-[#e8f5e9] rounded-full flex items-center justify-center mx-auto mb-8 text-[#2e7d32]">
+        <span class="material-symbols-outlined text-5xl">check_circle</span>
+    </div>
+
+    <h1 class="font-newsreader text-5xl text-on-background mb-4">Hoàn tất!</h1>
+    <h2 class="font-headline text-2xl text-secondary italic mb-8">Đơn hàng #@ViewBag.OrderId đã được ghi nhận.</h2>
+
+    <p class="text-on-surface-variant font-body leading-relaxed mb-10 max-w-lg mx-auto">
+        Xưởng chế tác sẽ sớm chuẩn bị và gửi tác phẩm đến địa chỉ của bạn. Đội ngũ Store Vòng Tay sẽ sớm gọi điện xác minh.
+    </p>
+
+    <div class="flex justify-center gap-4">
+        <a asp-controller="Home" asp-action="Products" class="bg-primary text-white px-8 py-4 rounded-xl font-label font-bold uppercase tracking-widest text-[10px] hover:bg-primary-container transition-all">
+            Tiếp tục mua sắm
+        </a>
+    </div>
+</main>

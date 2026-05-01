@@ -1,0 +1,128 @@
+@model NguyenHoangPhuocLoc_Baocao_VongTay.Models.Product
+@{
+    ViewData["Title"] = "Thêm Thiết Kế Mới";
+    Layout = "_LayoutAdmin";
+}
+
+<style>
+    .input-editorial {
+        background: transparent;
+        border: 1px solid rgba(220, 192, 185, 0.4);
+        border-radius: 0.5rem;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        width: 100%;
+        color: #1c1c19;
+    }
+    .input-editorial:focus {
+        outline: none;
+        border-color: #9b3f26;
+        box-shadow: 0 0 0 4px rgba(155, 63, 38, 0.1);
+    }
+</style>
+
+<div class="flex justify-between items-end mb-10">
+    <div>
+        <a asp-action="Index" class="text-secondary text-sm font-label uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-1 mb-4 border-b border-transparent hover:border-primary inline-flex pb-1">
+            <span class="material-symbols-outlined text-sm">arrow_back</span> Trở về kho
+        </a>
+        <h2 class="font-newsreader text-4xl text-on-background mb-2">Thêm Tác Phẩm Mới</h2>
+        <p class="text-on-surface-variant font-medium tracking-wide text-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+            Nhập thông tin chi tiết cho thiết kế vòng tay mới
+        </p>
+    </div>
+</div>
+
+<div class="bg-surface-container-low rounded-xl shadow-sm border border-outline-variant/20 p-8 max-w-4xl">
+    
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="space-y-8">
+        
+        <div class="space-y-2">
+            <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Tên Thiết Kế <span class="text-error">*</span></label>
+            <input asp-for="ProductName" class="input-editorial text-lg font-headline" placeholder="VD: Vòng Tay Lụa Cát Tường" required />
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-2">
+                <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Danh Mục <span class="text-error">*</span></label>
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-tertiary material-symbols-outlined text-lg">category</span>
+                    <select asp-for="CategoryId" asp-items="ViewBag.CategoryId" class="input-editorial pl-12" required>
+                        <option value="">-- Chọn danh mục --</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Định Giá (VNĐ) <span class="text-error">*</span></label>
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-tertiary font-bold">₫</span>
+                    <input asp-for="Price" type="number" class="input-editorial pl-10" placeholder="0" required min="0" />
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Số Lượng Chế Tác <span class="text-error">*</span></label>
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-tertiary material-symbols-outlined text-lg">inventory_2</span>
+                    <input asp-for="StockQuantity" type="number" class="input-editorial pl-12" placeholder="0" required min="0" />
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Hình Ảnh Minh Họa</label>
+            <div class="border-2 border-dashed border-outline-variant/60 rounded-xl p-8 text-center hover:bg-surface-container transition-colors relative group">
+                <input type="file" id="fileUpload" name="imageFiles" multiple accept="image/jpeg, image/png, image/webp" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                
+                <div class="flex flex-col items-center gap-3">
+                    <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined">add_photo_alternate</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-on-surface text-sm">Nhấn để tải ảnh lên hoặc kéo thả vào đây</p>
+                        <p class="text-xs text-tertiary mt-1">Hỗ trợ định dạng: JPG, PNG, WEBP (Nhấn giữ Ctrl để chọn nhiều ảnh)</p>
+                    </div>
+                    <p id="fileNameDisplay" class="font-sans text-xs text-primary font-bold mt-2 hidden"></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-2">
+            <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Câu Chuyện Thiết Kế</label>
+            <textarea asp-for="Description" rows="5" class="input-editorial font-body text-sm leading-relaxed" placeholder="Kể câu chuyện về nguồn cảm hứng, chất liệu và kỹ thuật đan thủ công của tác phẩm này..."></textarea>
+        </div>
+
+        <div class="pt-6 flex items-center gap-4 border-t border-outline-variant/20">
+            <button type="submit" class="bg-primary text-white px-8 py-3 rounded-lg text-sm font-bold tracking-widest uppercase hover:bg-primary-container transition-all shadow-md shadow-primary/20">
+                Lưu Tác Phẩm
+            </button>
+            <a asp-action="Index" class="px-8 py-3 rounded-lg text-sm font-bold tracking-widest uppercase text-tertiary hover:bg-surface-container border border-transparent transition-all">
+                Hủy Bỏ
+            </a>
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        document.getElementById('fileUpload').addEventListener('change', function(e) {
+            var files = e.target.files;
+            var display = document.getElementById('fileNameDisplay');
+            
+            if (files.length > 0) {
+                display.classList.remove('hidden');
+                if (files.length === 1) {
+                    display.innerText = "Đã chọn 1 tệp: " + files[0].name;
+                } else {
+                    display.innerText = "Đã chọn " + files.length + " tệp đính kèm.";
+                }
+            } else {
+                display.classList.add('hidden');
+            }
+        });
+    </script>
+}

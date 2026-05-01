@@ -1,0 +1,54 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Category>
+@{
+    ViewData["Title"] = "Quản Lý Danh Mục";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="flex justify-between items-end mb-10">
+    <div>
+        <h2 class="font-newsreader text-4xl text-on-background mb-2">Quản Lý Danh Mục</h2>
+        <p class="text-on-surface-variant font-medium tracking-wide text-sm flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">category</span>
+            Phân loại thiết kế vòng tay
+        </p>
+    </div>
+    <a asp-action="Create" class="bg-primary text-white px-6 py-3 rounded-xl text-sm font-bold tracking-widest uppercase hover:bg-primary-container transition-all shadow-md flex items-center gap-2">
+        <span class="material-symbols-outlined text-lg">add</span> Thêm Danh Mục
+    </a>
+</div>
+
+@if (TempData["Error"] != null)
+{
+    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mb-4">
+        @TempData["Error"]
+    </div>
+}
+
+<div class="bg-surface-container-low rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden">
+    <table class="w-full text-left border-collapse">
+        <thead>
+            <tr class="bg-surface-container border-b border-outline-variant/30">
+                <th class="p-5 font-label text-xs font-bold uppercase tracking-widest text-secondary">Tên Danh Mục</th>
+                <th class="p-5 font-label text-xs font-bold uppercase tracking-widest text-secondary">Mô tả</th>
+                <th class="p-5 font-label text-xs font-bold uppercase tracking-widest text-secondary text-right">Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-outline-variant/10">
+            @foreach (var item in Model)
+            {
+                <tr class="hover:bg-surface-container-lowest transition-colors">
+                    <td class="p-5 font-headline text-lg font-bold">@item.CategoryName</td>
+                    <td class="p-5 font-body text-sm text-on-surface-variant">@item.Description</td>
+                    <td class="p-5 flex justify-end gap-3">
+                        <a asp-action="Edit" asp-route-id="@item.CategoryId" class="text-primary hover:text-primary-container p-2 rounded-lg hover:bg-primary/10 transition-colors">
+                            <span class="material-symbols-outlined">edit</span>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.CategoryId" onclick="return confirm('Bạn có chắc chắn muốn xóa danh mục này?');" class="text-error hover:text-red-700 p-2 rounded-lg hover:bg-error/10 transition-colors">
+                            <span class="material-symbols-outlined">delete</span>
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

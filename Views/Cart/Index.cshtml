@@ -1,0 +1,96 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.ViewModels.CartItem>
+@{
+    ViewData["Title"] = "Giỏ Hàng Của Bạn";
+    decimal total = Model?.Sum(x => x.Price * x.Quantity) ?? 0;
+}
+
+<main class="pt-32 pb-24 max-w-screen-xl mx-auto px-6 md:px-12 min-h-screen">
+    <div class="text-center mb-16 space-y-4">
+        <span class="text-secondary font-label text-sm tracking-[0.2em] uppercase">Your Selection</span>
+        <h1 class="font-headline text-5xl text-on-background">Giỏ Hàng</h1>
+        <div class="w-16 h-px bg-primary/30 mx-auto mt-6"></div>
+    </div>
+    <div class="mb-8">
+    <a href="javascript:history.back()" class="inline-flex items-center gap-2 text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">
+        <span class="material-symbols-outlined text-sm">west</span> Tiếp tục mua sắm
+    </a>
+</div>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center py-20 bg-surface-container-low rounded-2xl border border-outline-variant/20">
+            <span class="material-symbols-outlined text-6xl text-outline-variant/50 mb-4">shopping_bag</span>
+            <p class="font-body text-on-surface-variant mb-6">Giỏ hàng của bạn đang trống.</p>
+            <a asp-controller="Home" asp-action="Products" class="inline-block border border-primary text-primary px-8 py-3 rounded-xl font-label font-bold text-[10px] uppercase tracking-widest hover:bg-primary hover:text-white transition-all">
+                Tiếp tục mua sắm
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+            <div class="lg:col-span-2 space-y-6">
+                @foreach (var item in Model)
+                {
+                    <div class="relative bg-surface-container-low p-6 rounded-2xl border border-outline-variant/20 flex gap-6 items-center">
+                        
+                        <a asp-controller="Cart" asp-action="RemoveItem" asp-route-id="@item.ProductId" class="absolute top-4 right-4 text-on-surface-variant hover:text-error transition-colors">
+                            <span class="material-symbols-outlined text-lg">close</span>
+                        </a>
+
+                        <img src="@item.ImageUrl" class="w-24 h-24 object-cover rounded-xl border border-outline-variant/20" onerror="this.src='/images/no-image.png'" />
+                        
+                        <div class="flex-1">
+                            <h3 class="font-headline text-xl text-on-background mb-1 pr-8">@item.ProductName</h3>
+                            <p class="text-primary font-bold text-sm mb-4">@string.Format("{0:N0} ₫", item.Price)</p>
+                            
+                            <div class="flex items-center justify-between mt-4">
+                                <form asp-controller="Cart" asp-action="UpdateQuantity" method="post" class="flex items-center border border-outline-variant/40 rounded-full bg-white px-1 shadow-sm">
+                                    <input type="hidden" name="productId" value="@item.ProductId" />
+                                    
+                                    <button type="submit" name="quantity" value="@(item.Quantity - 1)" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+                                        <span class="material-symbols-outlined text-[16px]">remove</span>
+                                    </button>
+                                    
+                                    <span class="w-8 text-center font-label text-sm font-bold">@item.Quantity</span>
+                                    
+                                    <button type="submit" name="quantity" value="@(item.Quantity + 1)" class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors">
+                                        <span class="material-symbols-outlined text-[16px]">add</span>
+                                    </button>
+                                </form>
+                                
+                                <p class="font-label text-xs uppercase tracking-widest text-secondary">
+                                    Tổng: <strong class="text-primary text-sm">@string.Format("{0:N0} ₫", item.Price * item.Quantity)</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 sticky top-32">
+                <h3 class="font-headline text-2xl text-on-background border-b border-outline-variant/20 pb-4 mb-6">Tổng đơn hàng</h3>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="flex justify-between text-sm text-on-surface-variant">
+                        <span>Tạm tính</span>
+                        <span>@string.Format("{0:N0} ₫", total)</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-on-surface-variant">
+                        <span>Phí vận chuyển</span>
+                        <span class="italic text-secondary">Miễn phí</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-end pt-6 border-t border-outline-variant/20 mb-8">
+                    <span class="font-label text-xs uppercase tracking-widest text-secondary font-bold">Tổng cộng</span>
+                    <span class="font-headline text-3xl text-primary italic">@string.Format("{0:N0} ₫", total)</span>
+                </div>
+
+                <a asp-controller="Cart" asp-action="Checkout" class="block w-full text-center bg-[#9b3f26] text-white py-4 rounded-xl font-label font-bold tracking-[0.1em] uppercase hover:bg-[#ba573b] transition-all shadow-md">
+                    Đặt hàng
+                </a>
+            </div>
+        </div>
+    }
+</main>

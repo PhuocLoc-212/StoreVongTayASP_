@@ -1,0 +1,29 @@
+@model NguyenHoangPhuocLoc_Baocao_VongTay.Models.Order
+@{ ViewData["Title"] = "Chi Tiết Đơn Hàng #" + Model.OrderId; }
+
+<main class="pt-32 pb-24 max-w-screen-md mx-auto px-6 md:px-12 min-h-screen">
+    <a asp-action="Index" class="text-secondary text-sm font-label uppercase tracking-widest hover:text-primary mb-6 inline-flex items-center gap-1">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> Quay lại danh sách
+    </a>
+    
+    <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 shadow-sm mb-8">
+        <h3 class="font-headline text-2xl mb-4 border-b pb-4">Đơn hàng #@Model.OrderId</h3>
+        <p class="text-sm mb-2"><strong>Ngày đặt:</strong> @Model.OrderDate?.ToString("dd/MM/yyyy HH:mm")</p>
+        <p class="text-sm mb-2"><strong>Thanh toán:</strong> @Model.PaymentMethod</p>
+        <p class="text-sm mb-2"><strong>Trạng thái:</strong> <span class="text-primary font-bold">@Model.Status</span></p>
+    </div>
+
+    <h4 class="font-headline text-xl mb-4">Sản phẩm đã đặt</h4>
+    <div class="space-y-4">
+        @foreach(var detail in Model.OrderDetails) {
+            <div class="flex gap-4 items-center bg-white p-4 rounded-xl border border-outline-variant/10">
+                <img src="@detail.Product?.ImageUrl" class="w-16 h-16 object-cover rounded-lg" />
+                <div class="flex-1">
+                    <p class="font-bold text-sm">@detail.Product?.ProductName</p>
+                    <p class="text-xs text-on-surface-variant">Số lượng: @detail.Quantity</p>
+                </div>
+                <p class="font-bold text-primary">@string.Format("{0:N0} ₫", detail.UnitPrice * detail.Quantity)</p>
+            </div>
+        }
+    </div>
+</main>

@@ -1,0 +1,172 @@
+@model NguyenHoangPhuocLoc_Baocao_VongTay.Models.ViewModels.CheckoutVM
+@{
+    ViewData["Title"] = "Thanh Toán Đơn Hàng";
+    string bankId = "970422"; // MB Bank
+    string accountNo = "0921002941"; // Tài khoản của Lộc
+    string accountName = "NGUYEN HOANG PHUOC LOC";
+}
+
+<main class="pt-32 pb-24 max-w-screen-xl mx-auto px-6 md:px-12">
+    <a asp-action="Index" class="inline-flex items-center gap-2 text-secondary text-xs font-bold font-label uppercase tracking-widest hover:text-primary transition-all mb-8">
+        <span class="material-symbols-outlined text-lg">arrow_back</span> Quay lại giỏ hàng
+    </a>
+
+    <div class="mb-10">
+        <h2 class="font-newsreader text-4xl text-on-background mb-2">Thanh Toán</h2>
+        <p class="text-on-surface-variant font-body">Vui lòng điền thông tin giao hàng của bạn</p>
+    </div>
+
+    <form asp-action="Checkout" method="post" id="checkoutForm">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+            
+            <div class="lg:col-span-2 space-y-8">
+                
+                <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 shadow-sm space-y-6 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-secondary to-primary opacity-80"></div>
+                    
+                    <h3 class="font-headline text-2xl text-on-background border-b border-outline-variant/20 pb-4 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary">location_on</span> 
+                        Địa Chỉ Nhận Hàng
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-secondary">Họ và Tên <span class="text-error">*</span></label>
+                            <input asp-for="FullName" class="w-full bg-white border border-outline-variant/40 rounded-lg p-3 focus:border-primary shadow-inner" placeholder="Tên người nhận" required />
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs font-bold uppercase tracking-widest text-secondary">Số điện thoại <span class="text-error">*</span></label>
+                            <input asp-for="Phone" class="w-full bg-white border border-outline-variant/40 rounded-lg p-3 focus:border-primary shadow-inner" placeholder="Để Shipper liên hệ" required />
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-secondary">Địa chỉ chi tiết <span class="text-error">*</span></label>
+                        <input asp-for="Address" class="w-full bg-white border border-outline-variant/40 rounded-lg p-3 focus:border-primary shadow-inner" placeholder="Số nhà, Tên đường, Phường/Xã..." required />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-secondary">Ghi chú (Tùy chọn)</label>
+                        <textarea asp-for="Note" rows="2" class="w-full bg-white border border-outline-variant/40 rounded-lg p-3 focus:border-primary shadow-inner" placeholder="Giao giờ hành chính, gọi trước khi giao..."></textarea>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 shadow-sm">
+                    <h3 class="font-headline text-2xl text-on-background mb-6">2. Mã giảm giá</h3>
+                    <div class="flex gap-4">
+                        <input type="text" id="couponInput" asp-for="DiscountCode" class="flex-1 bg-transparent border border-outline-variant/40 rounded-lg p-3 uppercase font-bold tracking-widest" placeholder="Nhập mã (VD: PhuocLoc)" />
+                        <button type="button" onclick="applyCoupon()" class="bg-on-background text-surface px-8 rounded-lg font-bold text-xs uppercase tracking-widest hover:bg-primary transition-all">Áp dụng</button>
+                    </div>
+                    <p id="couponMessage" class="text-xs mt-3 hidden"></p>
+                </div>
+
+                <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 shadow-sm space-y-6">
+                    <h3 class="font-headline text-2xl text-on-background border-b border-outline-variant/20 pb-4">3. Phương thức thanh toán</h3>
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-4 p-4 border border-outline-variant/40 rounded-xl cursor-pointer hover:bg-surface transition-colors">
+                            <input type="radio" asp-for="PaymentMethod" value="COD" checked onclick="toggleQR(false)" class="text-primary focus:ring-primary w-5 h-5" />
+                            <div>
+                                <p class="font-bold text-on-background text-sm">Thanh toán khi nhận hàng (COD)</p>
+                                <p class="text-xs text-on-surface-variant mt-1">Khách hàng thanh toán tiền mặt cho nhân viên giao hàng.</p>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 border border-outline-variant/40 rounded-xl cursor-pointer hover:bg-surface transition-colors">
+                            <input type="radio" asp-for="PaymentMethod" value="QR Code" onclick="toggleQR(true)" class="text-primary focus:ring-primary w-5 h-5" />
+                            <div>
+                                <p class="font-bold text-on-background text-sm">Chuyển khoản qua Mã QR</p>
+                                <p class="text-xs text-on-surface-variant mt-1">Quét mã QR qua ứng dụng ngân hàng. Miễn phí giao hàng.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div id="qr-section" class="hidden mt-6 bg-white p-6 rounded-xl border border-dashed border-primary/50 text-center">
+                        <p class="font-bold text-secondary mb-4 text-sm">Quét mã QR dưới đây để thanh toán</p>
+                        <img id="qrImage" src="" alt="QR Code" class="mx-auto max-w-[200px] object-contain rounded-lg shadow-sm mb-4" onerror="this.src='/images/no-image.png'" />
+                        <div class="bg-surface-container p-4 rounded-lg text-left text-sm text-on-surface-variant font-body">
+                            <p><strong>Ngân hàng:</strong> Vietcombank</p>
+                            <p><strong>Chủ TK:</strong> @accountName</p>
+                            <p><strong>Số tiền:</strong> <span id="qrTotalDisplay" class="text-primary font-bold">@string.Format("{0:N0} ₫", ViewBag.TotalAmount)</span></p>
+                            <p><strong>Nội dung:</strong> <strong class="text-primary font-bold">@ViewBag.OrderInfo</strong></p>
+                            <p class="text-[10px] text-secondary italic mt-4 text-center">Mã QR đã có sẵn số tiền và nội dung. Xin đừng sửa đổi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-surface-container-low p-8 rounded-2xl border border-outline-variant/20 shadow-sm sticky top-32">
+                <h3 class="font-headline text-2xl text-on-background mb-6 border-b pb-4">Đơn hàng</h3>
+                
+                <div class="space-y-4 max-h-[300px] overflow-y-auto pr-2 mb-6">
+                    @foreach(var item in Model.CartItems)
+                    {
+                        <div class="flex gap-4 items-center">
+                            <img src="@item.ImageUrl" class="w-16 h-16 object-cover rounded-lg border border-outline-variant/20" onerror="this.src='/images/no-image.png'" />
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-on-background line-clamp-1">@item.ProductName</p>
+                                <p class="text-xs text-on-surface-variant mt-1">SL: @item.Quantity</p>
+                            </div>
+                            <p class="text-sm font-bold text-primary">@string.Format("{0:N0} ₫", item.Price * item.Quantity)</p>
+                        </div>
+                    }
+                </div>
+
+                <div class="border-t border-outline-variant/20 pt-6 space-y-4">
+                    <div class="flex justify-between text-sm">
+                        <span>Tạm tính</span>
+                        <span>@string.Format("{0:N0} ₫", ViewBag.TotalAmount)</span>
+                    </div>
+                    <div id="discountRow" class="flex justify-between text-sm text-primary hidden">
+                        <span>Giảm giá (PhuocLoc -20%)</span>
+                        <span id="discountValue">-0 ₫</span>
+                    </div>
+                    <div class="flex justify-between items-end pt-4 border-t border-outline-variant/20">
+                        <span class="font-bold">Tổng cộng</span>
+                        <span id="finalTotalDisplay" class="font-headline text-3xl text-primary italic">@string.Format("{0:N0} ₫", ViewBag.TotalAmount)</span>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-primary text-white py-4 rounded-xl font-label font-bold uppercase tracking-widest mt-8 hover:bg-primary-container transition-all shadow-lg hover:shadow-primary/30 active:scale-95">
+                    Xác nhận đặt hàng
+                </button>
+            </div>
+            
+        </div>
+    </form>
+</main>
+
+<script>
+    let currentTotal = @ViewBag.TotalAmount;
+    const orderInfo = "@ViewBag.OrderInfo";
+
+    function toggleQR(show) {
+        const section = document.getElementById('qr-section');
+        section.classList.toggle('hidden', !show);
+        if (show) updateQR();
+    }
+
+    function updateQR() {
+        const qrImg = document.getElementById('qrImage');
+        const url = `https://img.vietqr.io/image/@bankId-@accountNo-compact2.png?amount=${currentTotal}&addInfo=${orderInfo}&accountName=@accountName`;
+        qrImg.src = url;
+        document.getElementById('qrTotalDisplay').innerText = new Intl.NumberFormat('vi-VN').format(currentTotal) + " ₫";
+    }
+
+    function applyCoupon() {
+        const code = document.getElementById('couponInput').value;
+        const msg = document.getElementById('couponMessage');
+        
+        fetch(`/Cart/ApplyDiscount?code=${code}`, { method: 'POST' })
+            .then(res => res.json())
+            .then(data => {
+                msg.classList.remove('hidden');
+                msg.innerText = data.message;
+                if (data.success) {
+                    msg.className = "text-xs mt-3 text-green-600 font-bold";
+                    document.getElementById('discountRow').classList.remove('hidden');
+                    document.getElementById('discountValue').innerText = "-" + new Intl.NumberFormat('vi-VN').format(data.discountAmount) + " ₫";
+                    document.getElementById('finalTotalDisplay').innerText = new Intl.NumberFormat('vi-VN').format(data.finalTotal) + " ₫";
+                    currentTotal = data.finalTotal;
+                    if (!document.getElementById('qr-section').classList.contains('hidden')) updateQR();
+                } else {
+                    msg.className = "text-xs mt-3 text-red-600 font-bold";
+                }
+            });
+    }
+</script>

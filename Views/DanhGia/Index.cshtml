@@ -1,0 +1,76 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Review>
+@{
+    ViewData["Title"] = "Quản Lý Đánh Giá";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="mb-10">
+    <h2 class="text-4xl text-on-background mb-2 italic">Quản Lý Đánh Giá</h2>
+    <p class="text-sm text-gray-500">Xem và kiểm duyệt phản hồi từ khách hàng</p>
+</div>
+
+@if (TempData["Message"] != null)
+{
+    <div class="bg-emerald-100 text-emerald-700 p-4 rounded-lg mb-6 shadow-sm font-bold">
+        @TempData["Message"]
+    </div>
+}
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <table class="w-full text-left border-collapse">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="p-5 text-xs uppercase text-gray-500 w-1/6">Khách Hàng</th>
+                <th class="p-5 text-xs uppercase text-gray-500 w-1/5">Sản Phẩm</th>
+                <th class="p-5 text-xs uppercase text-gray-500 w-1/12">Đánh Giá</th>
+                <th class="p-5 text-xs uppercase text-gray-500 w-2/5">Nội Dung & Phản Hồi</th>
+                <th class="p-5 text-xs uppercase text-gray-500 text-center w-1/12">Thao Tác</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            @foreach (var item in Model)
+            {
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="p-5 align-top">
+                        <div class="font-bold text-gray-800">@(item.User?.FullName ?? "Ẩn danh")</div>
+                        <div class="text-[10px] text-gray-400">@item.ReviewDate?.ToString("dd/MM/yyyy")</div>
+                    </td>
+                    <td class="p-5 text-sm text-primary font-medium align-top">@item.Product?.ProductName</td>
+                    <td class="p-5 align-top">
+                        <div class="flex text-[#ffac0a]">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' @(i <= item.Rating ? 1 : 0)">star</span>
+                            }
+                        </div>
+                    </td>
+                    <td class="p-5 align-top">
+                        <!-- Nội dung khách hàng đánh giá -->
+                        <div class="text-sm text-gray-600 italic mb-3 bg-gray-50 p-3 rounded-lg border border-gray-100">
+                            "@item.Comment"
+                        </div>
+                        
+                        <!-- Form trả lời của Admin -->
+                        <form asp-action="Reply" method="post" class="mt-2">
+                            <input type="hidden" name="id" value="@item.ReviewId" />
+                            <div class="flex items-center gap-2">
+                                <span class="material-symbols-outlined text-primary text-xl">subdirectory_arrow_right</span>
+                                <input type="text" name="adminReply" value="@item.AdminReply" placeholder="Nhập câu trả lời cho khách..." class="w-full text-sm border-gray-300 rounded-lg shadow-sm focus:border-primary focus:ring-primary py-2 px-3 bg-white" required />
+                                <button type="submit" class="bg-primary text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-primary-container transition-colors whitespace-nowrap shadow-sm">
+                                    Trả lời
+                                </button>
+                            </div>
+                        </form>
+                    </td>
+                    <td class="p-5 text-center align-top">
+                        <form asp-action="Delete" asp-route-id="@item.ReviewId" method="post" onsubmit="return confirm('Lộc có chắc muốn xóa đánh giá này?')">
+                            <button type="submit" class="text-error hover:scale-110 transition-transform mt-2" title="Xóa đánh giá">
+                                <span class="material-symbols-outlined text-2xl">delete</span>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

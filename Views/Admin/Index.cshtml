@@ -1,0 +1,124 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Order>
+@{
+    ViewData["Title"] = "Bảng Điều Khiển Admin";
+    Layout = "_LayoutAdmin";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="pb-10">
+    <div class="flex justify-between items-end mb-10 border-b border-[#dcc0b9]/40 pb-6">
+        <div>
+            <h2 class="font-newsreader text-4xl text-[#1c1c19] mb-2 italic">The Atelier Suite</h2>
+            <p class="text-[#775a19] text-sm font-sans tracking-wide flex items-center gap-2 uppercase font-bold">
+                <span class="material-symbols-outlined text-sm">dashboard</span>
+                Trung tâm điều hành hệ thống
+            </p>
+        </div>
+        <div class="text-right">
+            <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Hôm nay</p>
+            <p class="font-newsreader text-lg text-[#1c1c19]">@DateTime.Now.ToString("dd MMMM, yyyy")</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <div class="bg-white/40 border border-[#dcc0b9]/60 rounded-xl p-6 shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#775a19] mb-3">Doanh Thu</p>
+            <h3 class="text-2xl font-newsreader text-[#9b3f26]">@string.Format("{0:N0} ₫", ViewBag.TotalRevenue)</h3>
+        </div>
+        <div class="bg-white/40 border border-[#dcc0b9]/60 rounded-xl p-6 shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#775a19] mb-3">Đơn Hàng</p>
+            <h3 class="text-2xl font-newsreader text-[#1c1c19]">@ViewBag.TotalOrders</h3>
+        </div>
+        <div class="bg-white/40 border border-[#dcc0b9]/60 rounded-xl p-6 shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#775a19] mb-3">Khách Hàng</p>
+            <h3 class="text-2xl font-newsreader text-[#1c1c19]">@ViewBag.TotalCustomers</h3>
+        </div>
+        <div class="bg-white/40 border border-[#dcc0b9]/60 rounded-xl p-6 shadow-sm">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-[#775a19] mb-3">Sản Phẩm</p>
+            <h3 class="text-2xl font-newsreader text-[#1c1c19]">@ViewBag.TotalProducts</h3>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+        <div class="lg:col-span-2 bg-white/60 border border-[#dcc0b9]/60 rounded-xl p-8 shadow-sm">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="font-newsreader text-2xl italic text-[#1c1c19]">Lưu Lượng Doanh Thu</h3>
+                <span class="text-[10px] font-bold text-[#9b3f26] uppercase tracking-widest">7 ngày qua</span>
+            </div>
+            <div class="h-64">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-[#fcf9f4] border border-[#dcc0b9] rounded-xl p-8 flex flex-col justify-center text-center">
+            <span class="material-symbols-outlined text-5xl text-[#dcc0b9] mb-4">inventory_2</span>
+            <h4 class="font-newsreader text-xl mb-2">Tình trạng kho</h4>
+            <p class="text-sm text-gray-500 mb-6">Hệ thống ghi nhận @ViewBag.TotalProducts mẫu thiết kế đang sẵn sàng.</p>
+            <a asp-action="Products" class="bg-[#1c1c19] text-white py-3 rounded text-[10px] font-bold uppercase tracking-widest hover:bg-black transition-colors">Kiểm tra kho</a>
+        </div>
+    </div>
+
+    <div class="bg-white/60 border border-[#dcc0b9]/60 rounded-xl overflow-hidden shadow-sm">
+        <div class="px-8 py-5 border-b border-[#dcc0b9]/40 flex justify-between items-center">
+            <h3 class="font-newsreader text-2xl italic text-[#1c1c19]">Đơn hàng mới nhất</h3>
+            <a asp-action="Orders" class="text-[10px] font-bold text-[#9b3f26] uppercase tracking-widest border-b border-[#9b3f26]">Xem tất cả đơn</a>
+        </div>
+        <table class="w-full text-left">
+            <thead class="bg-[#fcf9f4]/50">
+                <tr class="text-[10px] uppercase tracking-widest text-[#775a19] border-b border-[#dcc0b9]/20">
+                    <th class="px-8 py-4">Mã Đơn</th>
+                    <th class="px-8 py-4">Khách Hàng</th>
+                    <th class="px-8 py-4">Tổng Tiền</th>
+                    <th class="px-8 py-4">Trạng Thái</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[#dcc0b9]/20">
+                @foreach (var order in Model)
+                {
+                    <tr class="hover:bg-white/40 transition-colors">
+                        <td class="px-8 py-4 text-sm font-mono text-gray-500">#@order.OrderId</td>
+                        <td class="px-8 py-4 text-sm font-bold">@(order.User?.FullName ?? "Khách vãng lai")</td>
+                        <td class="px-8 py-4 text-sm font-bold text-[#9b3f26]">@string.Format("{0:N0} ₫", order.TotalAmount)</td>
+                        <td class="px-8 py-4 text-[10px] font-bold uppercase tracking-widest">
+                            <span class="px-2 py-1 rounded @(order.Status == "Hoàn thành" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700")">
+                                @order.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'],
+                datasets: [{
+                    label: 'Doanh thu',
+                    data: [12, 19, 15, 25, 22, 30, 28], // Dữ liệu mẫu
+                    borderColor: '#9b3f26',
+                    backgroundColor: 'rgba(155, 63, 38, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 2,
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { display: false },
+                    x: { grid: { display: false }, ticks: { font: { size: 10, family: 'sans-serif' }, color: '#775a19' } }
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,78 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản Lý Sản Phẩm";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="px-6 py-8">
+    <div class="mb-8 flex justify-between items-center">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800">Danh sách Sản phẩm</h2>
+            <p class="text-sm text-gray-500 mt-1">Quản lý kho vòng tay, cập nhật giá và số lượng.</p>
+        </div>
+        <a asp-action="CreateProduct" class="bg-[#9b3f26] hover:bg-[#ba573b] text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2">
+            <span class="material-symbols-outlined text-sm">add</span>
+            Thêm Vòng Tay Mới
+        </a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider border-b border-gray-100">
+                        <th class="px-6 py-4 font-medium">Hình ảnh</th>
+                        <th class="px-6 py-4 font-medium">Tên Sản Phẩm</th>
+                        <th class="px-6 py-4 font-medium">Giá Bán</th>
+                        <th class="px-6 py-4 font-medium">Tồn Kho</th>
+                        <th class="px-6 py-4 font-medium text-right">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @foreach (var item in Model)
+                    {
+                        var imgUrl = string.IsNullOrEmpty(item.ImageUrl) ? "/images/no-image.png" : item.ImageUrl;
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-3">
+                                <div class="w-12 h-12 rounded-md overflow-hidden border border-gray-200">
+                                    <img src="@imgUrl" alt="@item.ProductName" class="w-full h-full object-cover" onerror="this.src='/images/no-image.png'" />
+                                </div>
+                            </td>
+                            <td class="px-6 py-3">
+                                <span class="text-sm font-medium text-gray-800 block">@item.ProductName</span>
+                            </td>
+                            <td class="px-6 py-3">
+                                <span class="text-sm text-gray-600 font-medium text-[#9b3f26]">@string.Format("{0:N0} đ", item.Price)</span>
+                            </td>
+                            <td class="px-6 py-3">
+                                @if (item.StockQuantity > 0)
+                                {
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                        @item.StockQuantity chiếc
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                                        Hết hàng
+                                    </span>
+                                }
+                            </td>
+                            <td class="px-6 py-3 text-right">
+                                <div class="flex items-center justify-end gap-3">
+                                    <a href="#" class="text-blue-600 hover:text-blue-800 transition-colors" title="Chỉnh sửa">
+                                        <span class="material-symbols-outlined text-[20px]">edit_square</span>
+                                    </a>
+                                    <a href="#" class="text-red-600 hover:text-red-800 transition-colors" title="Xóa">
+                                        <span class="material-symbols-outlined text-[20px]">delete</span>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

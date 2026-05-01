@@ -1,0 +1,85 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Product>
+@{
+    ViewData["Title"] = "Báo Cáo Thống Kê";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="pb-10">
+    <div class="flex justify-between items-end mb-8">
+        <div>
+            <h2 class="font-newsreader text-4xl text-[#1c1c19] mb-2 italic">Thống Kê & Báo Cáo</h2>
+            <p class="text-[#775a19] text-sm font-sans tracking-wide flex items-center gap-2 uppercase font-bold">
+                <span class="material-symbols-outlined text-sm">insert_chart</span>
+                Phân tích dữ liệu và xuất file Excel
+            </p>
+        </div>
+    </div>
+
+    <div class="bg-white/60 border border-[#dcc0b9]/60 rounded-xl p-5 mb-8 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <div class="flex items-center gap-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#775a19] mr-2">Thời gian:</span>
+            <a href="#" class="px-4 py-2 bg-[#9b3f26] text-white text-xs font-bold uppercase tracking-widest rounded shadow-sm">Tháng Này</a>
+            <a href="#" class="px-4 py-2 bg-transparent border border-[#dcc0b9] text-[#775a19] hover:bg-[#dcc0b9]/20 transition-colors text-xs font-bold uppercase tracking-widest rounded">Tháng Trước</a>
+            <a href="#" class="px-4 py-2 bg-transparent border border-[#dcc0b9] text-[#775a19] hover:bg-[#dcc0b9]/20 transition-colors text-xs font-bold uppercase tracking-widest rounded">Năm Nay</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <input type="date" class="bg-white border border-[#dcc0b9] text-[#1c1c19] px-3 py-2 rounded text-xs font-sans focus:outline-none focus:border-[#9b3f26]" />
+            <span class="text-[#775a19]">-</span>
+            <input type="date" class="bg-white border border-[#dcc0b9] text-[#1c1c19] px-3 py-2 rounded text-xs font-sans focus:outline-none focus:border-[#9b3f26]" />
+            
+            <button class="bg-[#1c1c19] text-white px-4 py-2 rounded text-xs font-bold uppercase tracking-widest hover:bg-[#333] transition-colors ml-2">Lọc</button>
+            
+            <a asp-controller="Admin" asp-action="ExportExcel" class="bg-[#217346] text-white px-4 py-2 rounded text-xs font-bold tracking-widest uppercase hover:bg-[#1e6b41] transition-colors shadow-md flex items-center gap-1 ml-4" title="Xuất ra file Excel (.xlsx)">
+                <span class="material-symbols-outlined text-sm">download</span>
+                Xuất Excel
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-transparent border border-dashed border-[#9b3f26]/50 bg-[#9b3f26]/5 rounded-xl p-5 flex justify-between items-center">
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#9b3f26] mb-1">Tổng Giá Trị Lưu Kho Ước Tính</p>
+                <h4 class="font-newsreader text-2xl text-[#1c1c19]">@string.Format("{0:N0} ₫", ViewBag.TongGiaTriKho)</h4>
+            </div>
+            <span class="material-symbols-outlined text-3xl text-[#9b3f26]/40">account_balance_wallet</span>
+        </div>
+        <div class="bg-transparent border border-dashed border-[#775a19]/50 bg-[#775a19]/5 rounded-xl p-5 flex justify-between items-center">
+            <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#775a19] mb-1">Cảnh Báo Tồn Kho Thấp</p>
+                <h4 class="font-newsreader text-2xl text-[#1c1c19]">@ViewBag.SanPhamSapHet <span class="text-sm font-sans italic text-gray-600">tác phẩm</span></h4>
+            </div>
+            <span class="material-symbols-outlined text-3xl text-[#775a19]/40">warning</span>
+        </div>
+    </div>
+
+    <div class="bg-white/60 rounded-xl shadow-sm border border-[#dcc0b9]/40 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-[#fcf9f4] text-[#775a19] text-[10px] uppercase tracking-[0.2em] border-b border-[#dcc0b9]/40">
+                        <th class="px-6 py-4 font-bold">Mã SP</th>
+                        <th class="px-6 py-4 font-bold">Tên Thiết Kế</th>
+                        <th class="px-6 py-4 font-bold">Định Giá</th>
+                        <th class="px-6 py-4 font-bold">Tồn Kho</th>
+                        <th class="px-6 py-4 font-bold">Ngày Thêm</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[#dcc0b9]/20">
+                    @foreach (var item in Model)
+                    {
+                        <tr class="hover:bg-white/50 transition-colors">
+                            <td class="px-6 py-4 text-sm text-gray-500 font-mono">#@item.ProductId</td>
+                            <td class="px-6 py-4 text-sm font-bold text-[#1c1c19]">@item.ProductName</td>
+                            <td class="px-6 py-4 text-sm font-bold text-[#9b3f26]">@string.Format("{0:N0} ₫", item.Price)</td>
+                            <td class="px-6 py-4 text-sm font-medium text-gray-700">@item.StockQuantity</td>
+                            <td class="px-6 py-4 text-xs text-gray-500">@item.CreatedAt?.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

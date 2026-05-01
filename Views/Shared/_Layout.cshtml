@@ -1,0 +1,216 @@
+﻿@using Microsoft.AspNetCore.Http
+@using NguyenHoangPhuocLoc_Baocao_VongTay.Helpers
+@using NguyenHoangPhuocLoc_Baocao_VongTay.Models.ViewModels
+@inject IHttpContextAccessor HttpContextAccessor
+@inject NguyenHoangPhuocLoc_Baocao_VongTay.Models.QuanLyBanVongDeoTayContext _db
+
+@{
+    var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+    var cart = HttpContextAccessor.HttpContext.Session.Get<List<CartItem>>("GioHang");
+    int cartCount = cart?.Sum(x => x.Quantity) ?? 0;
+    
+    // Đọc danh mục từ Database để làm menu xổ xuống
+    var danhMucs = _db.Categories.ToList();
+}
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>@ViewData["Title"] - VòngTayStore</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#9b3f26",
+                        "surface": "#fcf9f4",
+                        "on-surface": "#1c1c19",
+                        "on-background": "#1c1c19",
+                        "secondary": "#775a19",
+                        "outline-variant": "#dcc0b9",
+                        "surface-container-low": "#f6f3ee",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ba573b",
+                        "on-surface-variant": "#56423d"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-[#ffdbd1] selection:text-[#3b0900]">
+    
+    <nav class="fixed top-0 w-full z-50 bg-[#fcf9f4]/80 backdrop-blur-md shadow-sm shadow-[#56423d]/5">
+        <div class="flex justify-between items-center px-10 py-6 w-full max-w-screen-2xl mx-auto">
+            <a asp-controller="Home" asp-action="Index" class="text-2xl font-serif italic text-[#1c1c19] hover:text-[#9b3f26] transition-colors">
+                Store Vòng Tay
+            </a>
+            
+            <nav class="hidden md:flex items-center gap-10">
+                <a asp-controller="Home" asp-action="Index" 
+                   class="@(currentController == "Home" && currentAction == "Index" ? "text-[#9b3f26] font-medium border-b border-[#9b3f26]/30" : "text-[#1c1c19]/60 font-normal hover:text-[#9b3f26]") font-['Newsreader'] tracking-tight transition-colors duration-300">Trang Chủ</a>
+                
+                <div class="relative group inline-block py-2">
+                    <a asp-controller="Home" asp-action="Products" 
+                       class="@(currentController == "Home" && currentAction == "Products" ? "text-[#9b3f26] font-medium border-b border-[#9b3f26]/30" : "text-[#1c1c19]/60 font-normal hover:text-[#9b3f26]") font-['Newsreader'] tracking-tight transition-colors duration-300 flex items-center gap-1">
+                        Sản Phẩm
+                        <span class="material-symbols-outlined text-[16px] transition-transform group-hover:rotate-180">expand_more</span>
+                    </a>
+                    
+                    <div class="absolute left-0 mt-4 w-56 bg-white border border-outline-variant/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 overflow-hidden">
+                        <a asp-controller="Home" asp-action="Products" class="block px-5 py-3 text-sm font-label uppercase tracking-widest hover:bg-primary/5 hover:text-primary transition-colors border-b border-outline-variant/10 text-on-background">
+                            Tất cả tác phẩm
+                        </a>
+                        @foreach(var cat in danhMucs)
+                        {
+                            <a href="/Home/Products?categoryId=@cat.CategoryId" class="block px-5 py-3 text-sm font-body hover:bg-primary/5 hover:text-primary transition-colors border-b border-outline-variant/10 last:border-0 text-on-surface-variant">
+                                @cat.CategoryName
+                            </a>
+                        }
+                    </div>
+                </div>
+                
+                <a asp-controller="Home" asp-action="About" class="@(currentController == "Home" && currentAction == "About" ? "text-[#9b3f26] font-medium border-b border-[#9b3f26]/30" : "text-[#1c1c19]/60 font-normal hover:text-[#9b3f26]") font-['Newsreader'] tracking-tight transition-colors duration-300">Về Chúng Tôi</a>
+                <a asp-controller="Home" asp-action="Contact" class="@(currentController == "Home" && currentAction == "Contact" ? "text-[#9b3f26] font-medium border-b border-[#9b3f26]/30" : "text-[#1c1c19]/60 font-normal hover:text-[#9b3f26]") font-['Newsreader'] tracking-tight transition-colors duration-300">Liên Hệ</a>
+            </nav>
+            
+            <div class="flex items-center gap-6">
+                <a asp-controller="Cart" asp-action="Index" class="text-[#9b3f26] hover:scale-110 transition-transform relative">
+                    <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                    @if (cartCount > 0)
+                    {
+                        <span class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">@cartCount</span>
+                    }
+                    else
+                    {
+                        <span class="absolute -top-2 -right-2 bg-stone-400 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                    }
+                </a>
+                
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <div class="relative group inline-block py-2 hidden md:block">
+                        <button class="flex items-center gap-2 text-sm font-medium text-stone-600 hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">account_circle</span>
+                            Hi, @User.Identity.Name
+                            <span class="material-symbols-outlined text-[16px] transition-transform group-hover:rotate-180">expand_more</span>
+                        </button>
+                        
+                        <div class="absolute right-0 mt-4 w-56 bg-white border border-outline-variant/20 rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50 overflow-hidden">
+                            <div class="p-4 border-b border-outline-variant/10 bg-surface-container-low">
+                                <p class="text-xs text-on-surface-variant uppercase tracking-widest font-label">Tài khoản của tôi</p>
+                            </div>
+                            <a asp-controller="Order" asp-action="Index" class="flex items-center gap-3 px-5 py-3 text-sm font-body hover:bg-primary/5 hover:text-primary transition-colors border-b border-outline-variant/10">
+                                <span class="material-symbols-outlined text-[18px]">local_mall</span> Đơn hàng của bạn
+                            </a>
+                            <a asp-controller="Account" asp-action="ChangePassword" class="flex items-center gap-3 px-5 py-3 text-sm font-body hover:bg-primary/5 hover:text-primary transition-colors border-b border-outline-variant/10">
+                                <span class="material-symbols-outlined text-[18px]">lock_reset</span> Đổi mật khẩu
+                            </a>
+                            <a asp-controller="Account" asp-action="Logout" class="flex items-center gap-3 px-5 py-3 text-sm font-body text-red-600 hover:bg-red-50 transition-colors">
+                                <span class="material-symbols-outlined text-[18px]">logout</span> Đăng xuất
+                            </a>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="hidden md:block text-sm font-bold tracking-widest text-[#9b3f26] uppercase hover:opacity-70">Đăng nhập</a>
+                }
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-h-[80vh]">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-surface-container-low border-t border-outline-variant/20 pt-20 pb-10 mt-20">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="space-y-6">
+                    <a href="/" class="text-3xl font-headline italic text-on-background hover:text-primary transition-colors">
+                        Store Vòng Tay
+                    </a>
+                    <p class="text-sm font-body text-on-surface-variant leading-relaxed pr-4">
+                        Chế tác thủ công với niềm đam mê. Chúng tôi mang đến những thiết kế vòng tay tinh tế, tôn vinh vẻ đẹp cá nhân và mang đậm dấu ấn riêng của bạn.
+                    </p>
+                    <div class="space-y-3 text-sm font-body text-on-surface-variant pt-2">
+                        <p class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-[18px] text-secondary">location_on</span> 
+                            Ninh Kiều, Cần Thơ, Việt Nam
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-[18px] text-secondary">call</span> 
+                            0987 654 321
+                        </p>
+                        <p class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-[18px] text-secondary">mail</span> 
+                            hello@storevongtay.com
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="font-label font-bold text-xs tracking-widest uppercase text-secondary mb-6">Khám Phá</h3>
+                    <ul class="space-y-4 text-sm font-body text-on-surface-variant">
+                        <li><a asp-controller="Home" asp-action="Index" class="hover:text-primary transition-colors inline-block relative after:content-[''] after:absolute after:w-0 after:h-[1px] after:bg-primary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all">Trang Chủ</a></li>
+                        <li><a asp-controller="Home" asp-action="Products" class="hover:text-primary transition-colors inline-block relative after:content-[''] after:absolute after:w-0 after:h-[1px] after:bg-primary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all">Tất Cả Tác Phẩm</a></li>
+                        <li><a asp-controller="Home" asp-action="About" class="hover:text-primary transition-colors inline-block relative after:content-[''] after:absolute after:w-0 after:h-[1px] after:bg-primary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all">Về Chúng Tôi</a></li>
+                        <li><a asp-controller="Home" asp-action="Contact" class="hover:text-primary transition-colors inline-block relative after:content-[''] after:absolute after:w-0 after:h-[1px] after:bg-primary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all">Liên Hệ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-label font-bold text-xs tracking-widest uppercase text-secondary mb-6">Dịch Vụ Khách Hàng</h3>
+                    <ul class="space-y-4 text-sm font-body text-on-surface-variant">
+                        <li><a asp-controller="Home" asp-action="WarrantyPolicy" class="hover:text-primary transition-colors inline-block relative after:content-[''] after:absolute after:w-0 after:h-[1px] after:bg-primary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all">Chính Sách Bảo Hành</a></li>
+                        <li><a asp-controller="Home" asp-action="SizeGuide" class="hover:text-primary transition-colors inline-block relative after:content-[''] after:absolute after:w-0 after:h-[1px] after:bg-primary after:left-0 after:-bottom-1 hover:after:w-full after:transition-all">Hướng Dẫn Đo Size</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-label font-bold text-xs tracking-widest uppercase text-secondary mb-6">Nhận Tin Mới</h3>
+                    <p class="text-sm font-body text-on-surface-variant mb-6 leading-relaxed">
+                        Đăng ký để trở thành người đầu tiên nhận thông báo về các bộ sưu tập và ưu đãi đặc biệt.
+                    </p>
+                    <form class="flex group">
+                        <input type="email" placeholder="Nhập email của bạn" class="bg-transparent border-y border-l border-outline-variant/50 rounded-l-xl px-4 py-3 text-sm w-full focus:outline-none focus:border-primary focus:bg-surface-container-lowest transition-all text-on-surface">
+                        <button type="submit" class="bg-primary text-white px-5 py-3 rounded-r-xl hover:bg-primary-container transition-colors flex items-center justify-center">
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-outline-variant/30 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="font-body text-xs tracking-widest text-secondary/70 uppercase">
+                    © 2026 Store Vòng Tay. Crafted with Artisanal Intent.
+                </p>
+                <div class="flex items-center gap-3 opacity-60">
+                    <span class="px-3 py-1 border border-outline-variant/60 rounded text-[10px] font-bold text-secondary tracking-wider">COD</span>
+                    <span class="px-3 py-1 border border-outline-variant/60 rounded text-[10px] font-bold text-secondary tracking-wider">VNPay</span>
+                    <span class="px-3 py-1 border border-outline-variant/60 rounded text-[10px] font-bold text-secondary tracking-wider">MOMO</span>
+                    <span class="px-3 py-1 border border-outline-variant/60 rounded text-[10px] font-bold text-secondary tracking-wider">VISA</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

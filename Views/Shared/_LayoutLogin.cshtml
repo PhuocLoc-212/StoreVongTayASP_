@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>@ViewData["Title"] - VòngTayStore</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#9b3f26",
+                        "surface": "#fcf9f4",
+                        "on-surface": "#1c1c19",
+                        "secondary": "#775a19",
+                        "outline-variant": "#dcc0b9",
+                        "surface-container": "#f0ede8",
+                        "surface-container-low": "#f6f3ee",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ba573b",
+                        "on-surface-variant": "#56423d",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Manrope", "sans-serif"],
+                        "label": ["Manrope", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, .serif { font-family: 'Newsreader', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .btn-underline::after {
+            content: ''; position: absolute; width: 0; height: 1px;
+            bottom: -2px; left: 50%; background-color: #775a19;
+            transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .btn-underline:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col">
+    
+    @RenderBody()
+
+    <footer class="w-full border-t border-stone-200/20 bg-[#fcf9f4] mt-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8 px-12 py-8 w-full max-w-screen-2xl mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <span class="text-xl font-serif text-[#1c1c19]">Store Vòng Tay</span>
+                <p class="text-stone-500 font-sans text-sm tracking-widest uppercase">© 2026 Store Vòng Tay. Crafted with Artisanal Intent.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                <a class="text-stone-500 text-sm tracking-widest hover:text-[#9b3f26] transition-colors" href="#">Privacy Policy</a>
+                <a class="text-stone-500 text-sm tracking-widest hover:text-[#9b3f26] transition-colors" href="#">Shipping & Returns</a>
+            </nav>
+        </div>
+    </footer>
+@await RenderSectionAsync("Scripts", required: false)
+    
+</body>
+</html>

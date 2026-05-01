@@ -1,0 +1,102 @@
+@model IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Order>
+@{
+    ViewData["Title"] = "Thống Kê Doanh Thu";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="mb-10">
+    <h2 class="text-4xl text-on-background mb-2 italic">Báo Cáo & Thống Kê</h2>
+    <p class="text-sm text-gray-500">Tra cứu doanh thu và quản lý tài chính cửa hàng</p>
+</div>
+
+<div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm mb-8">
+    <form asp-action="Index" method="get" id="filterForm" class="flex flex-wrap items-end gap-6">
+        <div>
+            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Từ ngày</label>
+            <input type="date" name="fromDate" id="fromDate" value="@ViewBag.FromDate" class="bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:border-blue-500 focus:outline-none" />
+        </div>
+        <div>
+            <label class="block text-xs font-bold uppercase text-gray-500 mb-2">Đến ngày</label>
+            <input type="date" name="toDate" id="toDate" value="@ViewBag.ToDate" class="bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm focus:border-blue-500 focus:outline-none" />
+        </div>
+        <div class="flex gap-2">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide hover:bg-blue-700 transition-all shadow-md">
+                Lọc Dữ Liệu
+            </button>
+            
+            <button type="button" onclick="exportExcel()" class="bg-emerald-600 text-white px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide hover:bg-emerald-700 transition-all shadow-md flex items-center gap-2">
+                <span class="material-symbols-outlined text-lg">download</span> Xuất Excel
+            </button>
+
+            <a asp-action="Index" class="bg-gray-100 text-gray-600 px-6 py-3 rounded-lg text-sm font-bold uppercase tracking-wide hover:bg-gray-200 transition-colors">Tất cả</a>
+        </div>
+    </form>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+    <div class="bg-gradient-to-br from-blue-500 to-blue-600 p-8 rounded-xl shadow-md text-white">
+        <p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Tổng đơn hàng</p>
+        <p class="text-5xl font-headline italic">@ViewBag.TotalOrders <span class="text-lg font-body font-normal">đơn</span></p>
+    </div>
+    <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 p-8 rounded-xl shadow-md text-white">
+        <p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Doanh thu (Thực thu)</p>
+        <p class="text-5xl font-headline italic">@string.Format("{0:N0} ₫", ViewBag.TotalRevenue)</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+    <table class="w-full text-left">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="p-5 text-xs uppercase text-gray-500">Mã Đơn</th>
+                <th class="p-5 text-xs uppercase text-gray-500">Khách Hàng</th>
+                <th class="p-5 text-xs uppercase text-gray-500">Ngày Đặt</th>
+                <th class="p-5 text-xs uppercase text-gray-500">Tổng Tiền</th>
+                <th class="p-5 text-xs uppercase text-gray-500">Trạng Thái</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+            @foreach (var item in Model) {
+                <tr class="hover:bg-gray-50">
+                    <td class="p-5 font-bold">#@item.OrderId</td>
+                    <td class="p-5 text-sm">@(item.User?.FullName ?? "Khách lẻ")</td>
+                    <td class="p-5 text-sm text-gray-600">@item.OrderDate?.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="p-5 font-bold text-red-600">@string.Format("{0:N0} ₫", item.TotalAmount)</td>
+                    <td class="p-5 text-sm">
+                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest
+                            @(item.Status == "Hoàn thành" || item.Status == "Đã thanh toán" ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700")">
+                            @item.Status
+                        </span>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        function exportExcel() {
+            // Tạo một form ẩn để submit POST dữ liệu lọc sang hàm ExportExcel
+            var form = document.createElement("form");
+            form.method = "POST";
+            form.action = "/ThongKe/ExportExcel";
+
+            var inputFrom = document.createElement("input");
+            inputFrom.type = "hidden";
+            inputFrom.name = "fromDate";
+            inputFrom.value = document.getElementById("fromDate").value;
+            form.appendChild(inputFrom);
+
+            var inputTo = document.createElement("input");
+            inputTo.type = "hidden";
+            inputTo.name = "toDate";
+            inputTo.value = document.getElementById("toDate").value;
+            form.appendChild(inputTo);
+
+            document.body.appendChild(form);
+            form.submit();
+            document.body.removeChild(form);
+        }
+    </script>
+}

@@ -1,0 +1,117 @@
+@{
+    ViewData["Title"] = "Câu Chuyện Thương Hiệu"; 
+    Layout = "_Layout";
+}
+
+<style>
+    .editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+    }
+    .ghost-border {
+        border: 1px solid rgba(220, 192, 185, 0.2);
+    }
+</style>
+
+<div class="pt-24 overflow-x-hidden selection:bg-[#ba573b] selection:text-white">
+    <section class="relative min-h-[921px] flex items-center px-8 lg:px-20 mb-32">
+        <div class="editorial-grid w-full gap-8">
+            <div class="col-span-12 lg:col-span-5 flex flex-col justify-center order-2 lg:order-1 mt-12 lg:mt-0">
+                <span class="font-label text-[#775a19] uppercase tracking-[0.3em] text-xs mb-6 block">Khởi nguyên từ 1984 — Bát Tràng</span>
+                <h1 class="font-headline italic text-6xl lg:text-8xl text-[#1c1c19] leading-[0.9] tracking-tighter mb-8">
+                    Linh Hồn Của <br/> Đất Mẹ
+                </h1>
+                <p class="font-body text-[#56423d] text-lg max-w-md leading-relaxed">
+                    Mỗi tuyệt tác là một bản tình ca về lòng kiên nhẫn, khởi nguồn từ lớp phù sa Sông Hồng thiêng liêng và được tinh chỉnh bởi hơi thở của những nghệ nhân tài hoa. Hãy cùng chúng tôi khám phá áng thơ tĩnh lặng của nghệ thuật thủ công Việt Nam.
+                </p>
+            </div>
+            <div class="col-span-12 lg:col-span-7 order-1 lg:order-2 relative">
+                <div class="aspect-[4/5] lg:aspect-square w-full overflow-hidden rounded-lg bg-[#f6f3ee]">
+                    <img class="w-full h-full object-cover" alt="Artisan potter" src="/images/about-hero-main.jpg" onerror="this.src='/images/no-image.png'" />
+                </div>
+                <div class="absolute -bottom-12 -left-12 hidden lg:block w-64 h-80 overflow-hidden rounded-lg shadow-2xl border-4 border-[#fcf9f4] z-10">
+                    <img class="w-full h-full object-cover" alt="Detail texture" src="/images/about-hero-detail.jpg" onerror="this.src='/images/no-image.png'" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-[#f6f3ee]">
+        <div class="max-w-6xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row gap-16 items-start">
+                <div class="w-full md:w-1/3">
+                    <h2 class="font-headline italic text-4xl lg:text-5xl text-[#9b3f26] leading-tight">Di Sản<br/>Vượt Thời Gian</h2>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <div class="space-y-8">
+                        <p class="font-body text-xl lg:text-2xl text-[#1c1c19] leading-relaxed italic font-light">
+                            "Câu chuyện của Store Vòng Tay được ươm mầm bên đôi bờ sương giăng của dòng Sông Hồng, nơi những lò gốm Bát Tràng đã rực lửa gìn giữ tinh hoa qua hàng thế kỷ."
+                        </p>
+                        <p class="font-body text-[#56423d] leading-relaxed">
+                            Hành trình của chúng tôi không bắt đầu từ một cửa hiệu xa hoa, mà nảy nở từ một xưởng gốm nhỏ bé của gia đình, nơi mùi hương của đất ẩm và hơi nóng từ lò nung củi đã hòa quyện vào nhịp sống thường nhật. Suốt ba thế hệ, gia đình chúng tôi đã miệt mài gìn giữ nghệ thuật chế tác truyền thống, khéo léo dung hòa những kỹ thuật cổ xưa của ngôi làng ven sông với những đường nét đương đại đầy tinh tế.
+                        </p>
+                        <p class="font-body text-[#56423d] leading-relaxed">
+                            Ngày nay, Store Vòng Tay vinh dự là nhịp cầu nối giữa di sản ngàn năm và hơi thở của thế giới hiện đại. Mỗi chiếc vòng tay, mỗi tạo tác, hay từng dải lụa tơ tằm óng ả đều là minh chứng trường tồn cho niềm tin rằng: Sự sang trọng đích thực phải được cảm nhận qua từng cái chạm nâng niu, chứ không chỉ thoảng qua ánh nhìn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-8 lg:px-20 overflow-hidden">
+        <div class="mb-20 text-center">
+            <span class="font-label text-[#775a19] uppercase tracking-[0.2em] text-xs mb-4 block">Hành Trình Kiến Tạo</span>
+            <h2 class="font-headline italic text-5xl text-[#1c1c19]">Nghệ Thuật Chứa Đựng Linh Hồn</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-7xl mx-auto">
+            <div class="group">
+                <div class="aspect-[3/4] overflow-hidden rounded-lg mb-8 bg-[#ebe8e3] transition-transform duration-500 group-hover:scale-[1.02]">
+                    <img class="w-full h-full object-cover" alt="Clay" src="/images/process-clay.jpg" onerror="this.src='/images/no-image.png'" />
+                </div>
+                <h3 class="font-headline text-2xl text-[#9b3f26] italic mb-4">Đánh Thức Đất Mẹ</h3>
+                <p class="font-body text-sm text-[#56423d] uppercase tracking-widest mb-4">Tuyển Chọn Đất Sét Đỏ</p>
+                <p class="font-body text-[#56423d] text-sm leading-relaxed">
+                    Chúng tôi tự tay ươm mầm tác phẩm từ lớp phù sa bồi đắp của dòng Sông Hồng. Lượng khoáng chất dồi dào nơi đây chính là bí quyết mang lại sự ấm áp và độ bền trường tồn cho từng tuyệt phẩm.
+                </p>
+            </div>
+            <div class="group mt-16 md:mt-0">
+                <div class="aspect-[3/4] overflow-hidden rounded-lg mb-8 bg-[#ebe8e3] transition-transform duration-500 group-hover:scale-[1.02]">
+                    <img class="w-full h-full object-cover" alt="Firing" src="/images/process-fire.jpg" onerror="this.src='/images/no-image.png'" />
+                </div>
+                <h3 class="font-headline text-2xl text-[#9b3f26] italic mb-4">Vũ Điệu Của Lửa</h3>
+                <p class="font-body text-sm text-[#56423d] uppercase tracking-widest mb-4">Thử Thách 1200 Độ C</p>
+                <p class="font-body text-[#56423d] text-sm leading-relaxed">
+                    Mỗi tạo tác được mình trần trong lò lửa rực hồng suốt 48 giờ. Nhiệt độ mãnh liệt ấy hóa cứng dải đất mềm mại thành khối đá vĩnh cửu, kết tinh các khoáng chất thành một vũ điệu sắc màu không thể phai nhòa.
+                </p>
+            </div>
+            <div class="group mt-32 md:mt-0">
+                <div class="aspect-[3/4] overflow-hidden rounded-lg mb-8 bg-[#ebe8e3] transition-transform duration-500 group-hover:scale-[1.02]">
+                    <img class="w-full h-full object-cover" alt="Silk weaving" src="/images/process-silk.jpg" onerror="this.src='/images/no-image.png'" />
+                </div>
+                <h3 class="font-headline text-2xl text-[#9b3f26] italic mb-4">Sợi Tơ Dệt Mộng</h3>
+                <p class="font-body text-sm text-[#56423d] uppercase tracking-widest mb-4">Di Sản Lụa Tơ Tằm</p>
+                <p class="font-body text-[#56423d] text-sm leading-relaxed">
+                    Những thiết kế trang sức được hoàn thiện trọn vẹn bởi dải lụa tơ tằm óng ả từ các làng nghề truyền thống. Từng sợi tơ được nhuộm thủ công bằng sắc tố cỏ cây, tôn lên vẻ đẹp nguyên sơ của gốm sứ.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-40">
+        <div class="max-w-4xl mx-auto px-8 text-center">
+            <div class="relative inline-block mb-12">
+                <span class="font-headline italic text-6xl lg:text-7xl text-[#1c1c19] relative z-10">Chạm Vào <br/> Di Sản</span>
+                <div class="absolute -bottom-2 left-0 w-full h-px bg-[#9b3f26] opacity-20"></div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a asp-controller="Product" asp-action="Index" class="px-10 py-4 bg-[#9b3f26] text-white font-label text-xs uppercase tracking-widest rounded-lg transition-all duration-300 hover:bg-[#ba573b] shadow-sm">
+                    Khám Phá Bộ Sưu Tập
+                </a>
+                <a asp-controller="Home" asp-action="Contact" class="px-10 py-4 bg-transparent text-[#9b3f26] border border-[#dcc0b9] font-label text-xs uppercase tracking-widest rounded-lg transition-all duration-300 hover:border-[#9b3f26]">
+                    Liên Hệ Nghệ Nhân
+                </a>
+            </div>
+        </div>
+    </section>
+</div>

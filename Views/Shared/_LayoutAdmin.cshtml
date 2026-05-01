@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>@ViewData["Title"] - Admin Atelier</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#9b3f26",
+                        "surface": "#fcf9f4",
+                        "background": "#fcf9f4",
+                        "on-background": "#1c1c19",
+                        "on-surface": "#1c1c19",
+                        "secondary": "#775a19",
+                        "outline-variant": "#dcc0b9",
+                        "surface-container-low": "#f6f3ee",
+                        "surface-container": "#f0ede8",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-surface-variant": "#56423d",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#5c5c5c",
+                        "primary-fixed-dim": "#ffb5a1"
+                    },
+                    fontFamily: {
+                        headline: ["Newsreader", "serif"],
+                        body: ["Manrope", "sans-serif"],
+                        label: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        .font-newsreader { font-family: 'Newsreader', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-fixed-dim">
+
+    <aside class="h-screen w-64 fixed left-0 top-0 bg-[#f5f0e8] flex flex-col py-8 gap-y-2 z-50">
+        <div class="px-8 mb-8">
+            <h1 class="font-newsreader text-xl text-[#775a19]">The Atelier</h1>
+            <p class="font-body text-xs tracking-[0.02em] text-stone-500">Management Suite</p>
+        </div>
+        
+        <nav class="flex-1">
+            <a  asp-controller="Admin" asp-action="Index" class="flex items-center gap-4 text-stone-600 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all">
+                <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                <span class="font-body text-sm tracking-[0.02em]">Tổng quan</span>
+            </a>
+            
+            <a asp-controller="SanPham" asp-action="Index" class="flex items-center gap-4 text-stone-600 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all">
+                <span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                <span class="font-body text-sm tracking-[0.02em]">Sản phẩm</span>
+            </a>
+
+             <a asp-controller="DanhMuc" asp-action="Index" class="flex items-center gap-4 text-stone-600 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all">
+<span class="material-symbols-outlined">category</span> <span class="font-body text-sm tracking-[0.02em]">Danh mục</span>
+            </a>
+            
+            <a asp-controller="Admin" asp-action="Orders" class="flex items-center gap-4 text-stone-600 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all">
+                <span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+                <span class="font-body text-sm tracking-[0.02em]">Đơn hàng</span>
+            </a>
+            
+            <a asp-controller="Admin" asp-action="Customers" class="flex items-center gap-4 text-stone-600 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all">
+                <span class="material-symbols-outlined" data-icon="brush">brush</span>
+                <span class="font-body text-sm tracking-[0.02em]">Khách hàng</span>
+            </a>
+            <a asp-controller="DanhGia" asp-action="Index" class="flex items-center gap-4 text-stone-600 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all">
+    <span class="material-symbols-outlined">reviews</span>
+    <span class="font-body text-sm tracking-[0.02em]">Quản Lý Đánh Giá</span>
+</a>
+            <a asp-controller="ThongKe" asp-action="Index" class="flex items-center gap-4 text-stone-600 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all">
+                <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+                <span class="font-body text-sm tracking-[0.02em]">Thống kê</span>
+            </a>
+        </nav>
+
+        <div class="mt-auto border-t border-outline-variant/20 pt-4">
+            <a asp-controller="Account" asp-action="Logout" class="flex items-center gap-4 text-red-700 pl-8 py-3 hover:bg-[#fcf9f4]/80 transition-all font-semibold">
+                <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                <span class="font-body text-sm tracking-[0.02em]">Đăng xuất</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="ml-64 min-h-screen flex flex-col">
+        
+        <header class="bg-[#fcf9f4] flex justify-between items-center w-full px-8 py-4 fixed top-0 right-0 left-64 z-40 border-b border-[#f5f0e8]">
+            <div class="flex items-center gap-4">
+                <span class="font-newsreader italic text-2xl tracking-tight text-[#9b3f26]">Store Vòng Tay</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="relative group">
+                    <span class="material-symbols-outlined text-stone-500 cursor-pointer hover:text-[#9b3f26] transition-colors" data-icon="notifications">notifications</span>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 bg-primary rounded-full"></span>
+                </div>
+                <div class="flex items-center gap-3 pl-4 border-l border-outline-variant/20">
+                    <img alt="Admin Avatar" class="w-8 h-8 rounded-full border border-outline-variant/30 object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop" />
+                    <span class="text-sm font-semibold text-secondary">@User.Identity.Name</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="mt-20 p-8 flex-1 max-w-7xl mx-auto w-full">
+            @RenderBody()
+        </main>
+
+        <footer class="p-8 mt-auto flex justify-between items-center bg-surface-container-lowest border-t border-[#f5f0e8]">
+            <p class="text-tertiary text-xs tracking-widest font-medium uppercase">© 2026 The Atelier • Store Vòng Tay</p>
+            <div class="flex gap-4">
+                <span class="text-primary text-[10px] font-bold uppercase tracking-widest border-b border-primary/20 pb-1">Privacy Policy</span>
+                <span class="text-primary text-[10px] font-bold uppercase tracking-widest border-b border-primary/20 pb-1">System Status: Healthy</span>
+            </div>
+        </footer>
+
+    </div>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

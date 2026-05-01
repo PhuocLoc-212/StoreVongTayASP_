@@ -1,0 +1,32 @@
+@model NguyenHoangPhuocLoc_Baocao_VongTay.Models.Category
+@{
+    ViewData["Title"] = "Sửa Danh Mục";
+    Layout = "_LayoutAdmin";
+}
+
+<div class="mb-10">
+    <a asp-action="Index" class="text-secondary text-sm font-label uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-1 mb-4 border-b border-transparent hover:border-primary inline-flex pb-1">
+        <span class="material-symbols-outlined text-sm">arrow_back</span> Trở về
+    </a>
+    <h2 class="font-newsreader text-4xl text-on-background">Cập Nhật Danh Mục</h2>
+</div>
+
+<div class="bg-surface-container-low rounded-xl shadow-sm border border-outline-variant/20 p-8 max-w-2xl">
+    <form asp-action="Edit" method="post" class="space-y-6">
+        <input type="hidden" asp-for="CategoryId" />
+        
+        <div class="space-y-2">
+            <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Tên Danh Mục <span class="text-error">*</span></label>
+            <input asp-for="CategoryName" class="w-full bg-transparent border border-outline-variant/40 rounded-lg p-3 focus:outline-none focus:border-primary text-on-surface" required />
+        </div>
+        
+        <div class="space-y-2">
+            <label class="block text-xs font-bold font-label uppercase tracking-widest text-secondary">Mô Tả</label>
+            <textarea asp-for="Description" rows="4" class="w-full bg-transparent border border-outline-variant/40 rounded-lg p-3 focus:outline-none focus:border-primary text-on-surface"></textarea>
+        </div>
+        
+        <div class="pt-4 border-t border-outline-variant/20">
+            <button type="submit" class="bg-primary text-white px-8 py-3 rounded-lg text-sm font-bold tracking-widest uppercase hover:bg-primary-container transition-all">Lưu Thay Đổi</button>
+        </div>
+    </form>
+</div>

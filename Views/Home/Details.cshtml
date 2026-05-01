@@ -1,0 +1,186 @@
+@model NguyenHoangPhuocLoc_Baocao_VongTay.Models.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<style>
+    .shopee-rating { display: flex; justify-content: center; gap: 10px; }
+    .shopee-rating .star-btn { cursor: pointer; color: #dcc0b9; transition: all 0.2s; }
+    .shopee-rating .star-btn.active, .shopee-rating .star-btn:hover { color: #ffac0a !important; transform: scale(1.1); }
+    .shopee-rating .star-btn .material-symbols-outlined { font-size: 45px; font-variation-settings: 'FILL' 0; }
+    .shopee-rating .star-btn.active .material-symbols-outlined { font-variation-settings: 'FILL' 1; }
+    .thumbnail-item { transition: all 0.3s ease; }
+    .thumbnail-item.active { border-color: #9b3f26; }
+</style>
+
+<main class="pt-32 pb-24 max-w-screen-xl mx-auto px-6 md:px-12">
+    <div class="mb-12">
+        <a href="javascript:history.back()" class="inline-flex items-center gap-2 text-[10px] font-label font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">
+            <span class="material-symbols-outlined text-sm">west</span> Quay lại
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+        <div class="space-y-6">
+            <div class="aspect-[4/5] bg-surface-container-low overflow-hidden rounded-2xl shadow-sm border border-outline-variant/10">
+                <img id="mainImage" src="@Model.ImageUrl" class="w-full h-full object-cover" onerror="this.src='/images/no-image.png'" />
+            </div>
+
+            @if (Model.ProductImages != null && Model.ProductImages.Any())
+            {
+                <div class="grid grid-cols-4 gap-4">
+                    <div class="aspect-square rounded-xl overflow-hidden border-2 active thumbnail-item cursor-pointer" onclick="changeImage('@Model.ImageUrl', this)">
+                        <img src="@Model.ImageUrl" class="w-full h-full object-cover" />
+                    </div>
+                    @foreach (var img in Model.ProductImages)
+                    {
+                        <div class="aspect-square rounded-xl overflow-hidden border-2 border-transparent hover:border-primary/50 thumbnail-item cursor-pointer" onclick="changeImage('@img.ImageUrl', this)">
+                            <img src="@img.ImageUrl" class="w-full h-full object-cover" />
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="space-y-10 sticky top-32">
+            <div class="space-y-4">
+                <h1 class="font-headline text-5xl text-on-background leading-tight">@Model.ProductName</h1>
+                <p class="font-headline text-3xl text-primary italic">@string.Format("{0:N0} ₫", Model.Price)</p>
+            </div>
+
+            <p class="text-on-surface-variant font-body leading-relaxed text-lg italic border-l-2 border-primary/20 pl-6">
+                "@Model.Description"
+            </p>
+
+            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="space-y-8">
+                <input type="hidden" name="productId" value="@Model.ProductId" />
+                <div class="flex items-center gap-6">
+                    <span class="font-label text-xs uppercase tracking-widest text-secondary">Số lượng</span>
+                    <div class="flex items-center border border-outline-variant/30 rounded-full px-2">
+                        <button type="button" onclick="this.parentNode.querySelector('input').stepDown()" class="w-10 h-10 flex items-center justify-center hover:text-primary">−</button>
+                        <input type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" class="w-12 text-center border-none bg-transparent font-label text-sm" />
+                        <button type="button" onclick="this.parentNode.querySelector('input').stepUp()" class="w-10 h-10 flex items-center justify-center hover:text-primary">+</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <button type="submit" class="border border-primary text-primary py-4 rounded-xl font-label font-bold text-[10px] uppercase hover:bg-primary/5 transition-all">Thêm vào giỏ</button>
+                    <button type="submit" name="buyNow" value="true" class="bg-primary text-on-primary py-4 rounded-xl font-label font-bold text-[10px] uppercase hover:bg-primary-container transition-all shadow-lg">Mua ngay</button>
+                </div>
+            </form>
+
+            <div class="pt-12 border-t border-outline-variant/20">
+                <h3 class="font-headline text-2xl text-on-background mb-8 italic text-center">Đánh giá từ khách hàng</h3>
+                
+                <div class="space-y-6 mb-12">
+                    @if (ViewBag.Reviews != null && ((IEnumerable<dynamic>)ViewBag.Reviews).Any())
+                    {
+                        foreach (var rev in (IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Review>)ViewBag.Reviews)
+                        {
+                            <div class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/5 shadow-sm">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="font-label font-bold text-[10px] uppercase tracking-widest">
+                                        @(rev.User?.FullName ?? "Khách hàng ẩn danh")
+                                    </span>
+                                    <div class="flex text-[#ffac0a]">
+                                        @for (int i = 1; i <= 5; i++)
+                                        {
+                                            <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' @(i <= rev.Rating ? 1 : 0)">star</span>
+                                        }
+                                    </div>
+                                </div>
+                                <p class="text-sm font-body italic">"@rev.Comment"</p>
+                                @if (!string.IsNullOrEmpty(rev.AdminReply))
+        {
+            <div class="mt-4 bg-primary/5 p-4 rounded-xl border-l-4 border-primary ml-4 md:ml-8 relative">
+                <span class="material-symbols-outlined absolute -left-3 top-4 text-primary bg-surface rounded-full text-xl">subdirectory_arrow_right</span>
+                <span class="font-bold text-primary text-[10px] uppercase tracking-widest block mb-1">Store Vòng Tay phản hồi:</span>
+                <p class="text-sm font-body text-on-surface-variant">@rev.AdminReply</p>
+            </div>
+        }
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <p class="text-center text-sm italic text-outline-variant">Chưa có đánh giá nào cho sản phẩm này.</p>
+                    }
+                </div>
+
+                @if (User.Identity.IsAuthenticated)
+                {
+                    <form asp-controller="Home" asp-action="PostReview" method="post" class="bg-white p-8 rounded-3xl shadow-lg border border-outline-variant/10">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="productId" value="@Model.ProductId" />
+                        <input type="hidden" name="rating" id="selectedRating" value="5" />
+                        <div class="shopee-rating mb-6">
+                            @for (int i = 1; i <= 5; i++)
+                            {
+                                <div class="star-btn active" data-value="@i" onclick="setRating(@i)">
+                                    <span class="material-symbols-outlined">star</span>
+                                </div>
+                            }
+                        </div>
+                        <textarea name="content" required placeholder="Chia sẻ ý kiến của bạn..." class="w-full rounded-2xl border-outline-variant/20 mb-4 px-4 py-3 bg-surface text-sm italic" rows="3"></textarea>
+                        <button type="submit" class="w-full bg-on-background text-surface py-4 rounded-xl font-bold uppercase tracking-widest text-[10px] hover:bg-primary transition-all">Gửi đánh giá</button>
+                    </form>
+                }
+                else
+                {
+                    <div class="text-center p-10 bg-surface-container-lowest rounded-3xl border-2 border-dashed border-outline-variant/40 mt-8">
+                        <span class="material-symbols-outlined text-5xl text-outline-variant/50 mb-4 block">rate_review</span>
+                        <h4 class="font-headline text-2xl text-on-background mb-2 italic">Bạn đã trải nghiệm tác phẩm này?</h4>
+                        <p class="text-sm text-on-surface-variant mb-8 font-body">Đăng nhập ngay để chia sẻ ý kiến và giúp những khách hàng khác nhé.</p>
+                        <a href="/Account/Login" class="inline-block border border-primary text-primary px-10 py-3 rounded-xl font-label font-bold text-[10px] uppercase tracking-widest hover:bg-primary hover:text-white transition-all">
+                            Đăng nhập để đánh giá
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    @if (ViewBag.RelatedProducts != null && ((IEnumerable<dynamic>)ViewBag.RelatedProducts).Any())
+    {
+        <div class="mt-24 pt-16 border-t border-outline-variant/20">
+            <div class="text-center mb-12">
+                <h2 class="font-newsreader text-4xl text-on-background italic">Có Thể Bạn Sẽ Thích</h2>
+                <p class="text-sm text-on-surface-variant mt-2 font-body tracking-wide">Khám phá thêm các tác phẩm tuyệt đẹp khác</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                @foreach (var item in (IEnumerable<NguyenHoangPhuocLoc_Baocao_VongTay.Models.Product>)ViewBag.RelatedProducts)
+                {
+                    <a href="/Home/Details/@item.ProductId" class="group block">
+                        <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-surface-container-low mb-4 border border-outline-variant/20 relative">
+                            <div class="absolute inset-0 bg-on-background/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
+                                <span class="bg-surface text-primary px-6 py-2 rounded-full font-label text-[10px] font-bold uppercase tracking-widest shadow-lg transform translate-y-4 group-hover:translate-y-0 transition-all duration-300">
+                                    Xem chi tiết
+                                </span>
+                            </div>
+                            <img src="@item.ImageUrl" alt="@item.ProductName" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='/images/no-image.png'" />
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-headline text-lg text-on-background group-hover:text-primary transition-colors line-clamp-1">@item.ProductName</h3>
+                            <p class="font-bold text-primary text-sm mt-1">@string.Format("{0:N0} ₫", item.Price)</p>
+                        </div>
+                    </a>
+                }
+            </div>
+        </div>
+    }
+
+</main>
+
+<script>
+    function changeImage(src, element) {
+        document.getElementById('mainImage').src = src;
+        document.querySelectorAll('.thumbnail-item').forEach(item => item.classList.remove('active'));
+        element.classList.add('active');
+    }
+    function setRating(val) {
+        document.getElementById('selectedRating').value = val;
+        document.querySelectorAll('.star-btn').forEach(star => {
+            star.classList.toggle('active', parseInt(star.getAttribute('data-value')) <= val);
+        });
+    }
+</script>

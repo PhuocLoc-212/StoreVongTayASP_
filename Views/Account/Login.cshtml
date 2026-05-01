@@ -1,0 +1,165 @@
+@model NguyenHoangPhuocLoc_Baocao_VongTay.Models.ViewModels.LoginVM
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="light" lang="vi">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Đăng Nhập | Store Vòng Tay</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Manrope:wght@200..800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        theme: {
+          extend: {
+            "colors": {
+                "primary": "#9b3f26",
+                "primary-container": "#ba573b",
+                "on-primary": "#ffffff",
+                "secondary": "#775a19",
+                "surface": "#fcf9f4",
+                "surface-container-low": "#f6f3ee",
+                "surface-container": "#f0ede8",
+                "surface-container-lowest": "#ffffff",
+                "on-surface": "#1c1c19",
+                "on-surface-variant": "#56423d",
+                "outline-variant": "#dcc0b9",
+                "error": "#ba1a1a"
+            },
+            "fontFamily": {
+                "headline": ["Newsreader", "serif"],
+                "body": ["Manrope", "sans-serif"],
+                "label": ["Manrope", "sans-serif"]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, .serif { font-family: 'Newsreader', serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .btn-underline::after {
+            content: ''; position: absolute; width: 0; height: 1px; bottom: -2px; left: 50%;
+            background-color: #775a19; transition: all 0.3s ease; transform: translateX(-50%);
+        }
+        .btn-underline:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col relative">
+
+    <a href="javascript:history.back()" class="absolute top-8 left-8 flex items-center gap-2 text-secondary text-xs font-bold font-label uppercase tracking-widest hover:text-primary transition-all duration-300 group z-50">
+        <span class="material-symbols-outlined text-lg transition-transform duration-300 group-hover:-translate-x-1">arrow_back</span>
+        <span class="hidden md:inline border-b border-transparent group-hover:border-primary pb-0.5">Quay lại</span>
+    </a>
+
+    <main class="flex-grow flex items-center justify-center relative overflow-hidden px-4 py-12 lg:py-0">
+        
+        <div class="absolute top-[-10%] right-[-5%] w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-[-10%] left-[-5%] w-80 h-80 bg-secondary/5 rounded-full blur-3xl pointer-events-none"></div>
+        
+        <div class="w-full max-w-5xl flex flex-col lg:flex-row bg-surface-container-low rounded-lg shadow-sm shadow-[#56423d]/5 overflow-hidden relative z-10">
+            
+            <div class="hidden lg:flex lg:w-5/12 bg-surface-container relative p-12 flex-col justify-between overflow-hidden">
+                <div class="relative z-10">
+                    <h1 class="text-3xl font-serif italic text-on-surface mb-2">Store Vòng Tay</h1>
+                    <p class="text-secondary font-label tracking-widest text-xs uppercase">The Digital Atelier</p>
+                </div>
+                <div class="relative z-10 mt-24">
+                    <h2 class="text-5xl font-headline leading-tight text-on-surface">Khơi nguồn <br/><span class="italic text-primary">vẻ đẹp</span> tự nhiên.</h2>
+                    <p class="mt-6 text-on-surface-variant font-body leading-relaxed max-w-xs">
+                        Từng chiếc vòng tay là một câu chuyện về sự tỉ mỉ, niềm đam mê và nghệ thuật thủ công tinh xảo.
+                    </p>
+                </div>
+                <div class="absolute bottom-[-20px] right-[-40px] w-80 h-96 opacity-90 rotate-6 transform transition-transform duration-700 hover:rotate-3">
+                    <img alt="Handcrafted bracelets" class="w-full h-full object-cover rounded-lg shadow-2xl" 
+                         src="/images/anh-login.jpg" 
+                         onerror="this.src='/images/no-image.png'"/>
+                </div>
+                <div class="relative z-10 pt-12">
+                    <span class="text-on-surface-variant/40 text-sm font-label">Artisanal Intent &copy; 2024</span>
+                </div>
+            </div>
+
+            <div class="flex-grow p-8 md:p-16 lg:p-20 bg-surface-container-lowest flex flex-col justify-center">
+                <div class="max-w-md mx-auto w-full">
+                    <div class="mb-12 text-center lg:text-left">
+                        <span class="material-symbols-outlined text-primary text-4xl mb-4">auto_awesome</span>
+                        <h2 class="text-4xl font-headline text-on-surface mb-2">Chào mừng bạn lại.</h2>
+                        <p class="text-on-surface-variant font-body">Đăng nhập để khám phá những bộ sưu tập mới nhất từ xưởng chế tác.</p>
+                    </div>
+                    @if (TempData["Success"] != null)
+            {
+                <div class="bg-green-50 border-l-4 border-green-500 text-green-700 p-4 text-sm font-bold mb-6">@TempData["Success"]</div>
+            }
+                    
+                    <form asp-controller="Account" asp-action="Login" method="post" class="space-y-8">
+                        <div asp-validation-summary="ModelOnly" class="text-error text-sm font-bold text-center bg-red-50 p-2 rounded-lg"></div>
+
+                        <div class="relative group">
+                            <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant mb-1 transition-colors group-focus-within:text-primary">Tên Đăng Nhập</label>
+                            <input asp-for="Username" class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline-variant/40 focus:border-primary focus:ring-0 px-0 py-3 text-on-surface placeholder:text-stone-300 transition-all duration-300 text-lg font-body" placeholder="Nhập tên tài khoản" />
+                            <span asp-validation-for="Username" class="text-error text-xs font-bold absolute -bottom-5 left-0"></span>
+                        </div>
+
+                        <div class="relative group pt-4">
+                            <div class="flex justify-between items-end mb-1">
+                                <label class="block text-xs font-label uppercase tracking-widest text-on-surface-variant transition-colors group-focus-within:text-primary">Mật khẩu</label>
+<a asp-controller="Account" asp-action="ForgotPassword" class="text-[10px] font-label font-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors">Quên mật khẩu?</a>                            </div>
+                            <input asp-for="Password" type="password" class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline-variant/40 focus:border-primary focus:ring-0 px-0 py-3 text-on-surface placeholder:text-stone-300 transition-all duration-300 text-lg font-body" placeholder="••••••••" />
+                            <span asp-validation-for="Password" class="text-error text-xs font-bold absolute -bottom-5 left-0"></span>
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="flex items-center gap-2 cursor-pointer group">
+                                <input asp-for="RememberMe" type="checkbox" class="w-4 h-4 text-primary bg-transparent border-outline-variant rounded focus:ring-primary focus:ring-offset-surface" />
+                                <span class="text-sm font-body text-on-surface-variant group-hover:text-primary transition-colors">Ghi nhớ tôi</span>
+                            </label>
+                        </div>
+
+                        <div class="pt-4">
+                            <button type="submit" class="w-full bg-primary text-on-primary font-label text-sm uppercase tracking-[0.2em] py-5 rounded-lg transition-all duration-300 hover:bg-primary-container hover:shadow-lg hover:shadow-primary/10 active:scale-[0.98]">
+                                Đăng Nhập
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="my-12 flex items-center justify-center">
+                        <div class="h-[1px] flex-grow bg-outline-variant/20"></div>
+                        <span class="px-4 text-[10px] font-label uppercase tracking-widest text-on-surface-variant/40">hoặc</span>
+                        <div class="h-[1px] flex-grow bg-outline-variant/20"></div>
+                    </div>
+
+                    <div class="flex flex-col gap-6">
+                        <p class="text-center text-sm font-body text-on-surface-variant">
+                            Chưa có tài khoản? 
+                            <a asp-action="Register" class="text-secondary font-semibold ml-1 relative btn-underline">
+                                Đăng ký thành viên
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="w-full border-t border-stone-200/20 bg-[#fcf9f4] mt-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center gap-8 px-12 py-12 w-full max-w-screen-2xl mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-2">
+                <span class="text-xl font-serif text-[#1c1c19]">Store Vòng Tay</span>
+                <p class="text-stone-500 font-sans text-sm tracking-widest uppercase">© 2024 Store Vòng Tay.</p>
+            </div>
+            <nav class="flex flex-wrap justify-center gap-x-8 gap-y-4">
+                <a href="#" class="text-stone-500 font-sans text-sm tracking-widest hover:text-[#9b3f26] transition-colors">Privacy Policy</a>
+                <a href="#" class="text-stone-500 font-sans text-sm tracking-widest hover:text-[#9b3f26] transition-colors">Shipping & Returns</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
